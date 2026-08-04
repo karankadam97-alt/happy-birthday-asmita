@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Asmita ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(-45deg,#ff6b81,#ff758c,#ff9a9e,#ffb6c1);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:white;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    z-index:10;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+#countdown{
+    font-size:2rem;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.hidden{
+    display:none;
+}
+
+.message{
+    font-size:1.3rem;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+.from{
+    margin-top:30px;
+    font-size:1.8rem;
+    color:#fff8dc;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    animation:float 10s linear infinite;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:white;
+    left:50%;
+    top:80px;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.firework{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:scale(30);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    birthday-song.mp3
+</audio>
+
+<div class="container">
+
+<div id="countdownSection">
+    <h1>🎁 A Special Surprise For Asmita</h1>
+    <p>Counting down to your birthday...</p>
+    <div id="countdown"></div>
+</div>
+
+<div id="birthdaySection" class="hidden">
+
+    <h1>🎂 Happy Birthday Asmita! 🎉</h1>
+
+    <div class="message">
+
+        May your day be filled with happiness, laughter,
+        success and beautiful memories. ✨
+
+        <br><br>
+
+        Wishing you endless joy, good health,
+        and all the success you deserve.
+
+        <br><br>
+
+        May every moment of your special day bring
+        a smile to your face and warmth to your heart. ❤️
+
+    </div>
+
+    <div class="from">
+        With Best Wishes,<br>
+        ❤️ Karan ❤️
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// Birthday date
+const birthdayDate = new Date("August 5, 2026 00:00:00").getTime();
+
+function updateCountdown(){
+
+    const now = new Date().getTime();
+    const distance = birthdayDate - now;
+
+    if(distance <= 0){
+
+        document.getElementById("countdownSection").style.display="none";
+        document.getElementById("birthdaySection").classList.remove("hidden");
+
+        startCelebration();
+        return;
+    }
+
+    const days=Math.floor(distance/(1000*60*60*24));
+    const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const mins=Math.floor((distance%(1000*60*60))/(1000*60));
+    const secs=Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML=
+    `${days} Days ${hours} Hours ${mins} Minutes ${secs} Seconds`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function startCelebration(){
+
+    const music=document.getElementById("bgMusic");
+
+    music.play().catch(()=>{
+
+        const btn=document.createElement("button");
+        btn.innerHTML="🎵 Click To Play Music";
+        btn.style.padding="15px";
+        btn.style.fontSize="18px";
+        btn.style.marginTop="20px";
+
+        btn.onclick=function(){
+            music.play();
+            btn.remove();
+        };
+
+        document.querySelector(".container").appendChild(btn);
+    });
+
+    createBalloons();
+
+    setInterval(createFirework,350);
+}
+
+function createBalloons(){
+
+    const colors=[
+        "#ff4d6d",
+        "#ffbe0b",
+        "#8338ec",
+        "#3a86ff",
+        "#06d6a0"
+    ];
+
+    for(let i=0;i<40;i++){
+
+        const balloon=document.createElement("div");
+
+        balloon.className="balloon";
+
+        balloon.style.left=Math.random()*100+"vw";
+
+        balloon.style.background=
+        colors[Math.floor(Math.random()*colors.length)];
+
+        balloon.style.animationDuration=
+        (8+Math.random()*6)+"s";
+
+        document.body.appendChild(balloon);
+    }
+}
+
+function createFirework(){
+
+    const colors=[
+        "#ff0",
+        "#f00",
+        "#0ff",
+        "#0f0",
+        "#fff",
+        "#ff69b4",
+        "#ffa500"
+    ];
+
+    const firework=document.createElement("div");
+
+    firework.className="firework";
+
+    firework.style.background=
+    colors[Math.floor(Math.random()*colors.length)];
+
+    firework.style.left=Math.random()*100+"vw";
+    firework.style.top=Math.random()*80+"vh";
+
+    document.body.appendChild(firework);
+
+    setTimeout(()=>{
+        firework.remove();
+    },1500);
+}
+</script>
+
+</body>
+</html>
